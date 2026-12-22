@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vinocalcu v1.16 - Calculadora Financiera</title>
+    <title>Vinocalcu v1.16 - Edición Navideña</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -14,17 +14,32 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            400: '#2dd4bf',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            900: '#134e4a',
+                        xmasRed: {
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            900: '#7f1d1d',
+                            950: '#450a0a',
                         },
-                        darkbg: '#18181b',
-                        darkcard: '#27272a',
-                        darkborder: '#3f3f46',
+                        xmasGreen: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        xmasGold: {
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        festive: ['Mountains of Christmas', 'cursive'],
                     }
                 }
             }
@@ -34,16 +49,89 @@
     <!-- FontAwesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     
-    <!-- Google Fonts Inter -->
+    <!-- Google Fonts: Inter & Mountains of Christmas -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #121215;
-            color: #f4f4f5;
+            background-color: #0b1310;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(234, 179, 8, 0.08) 0%, transparent 50%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Luces navideñas superiores */
+        .christmas-lights {
+            display: flex;
+            justify-content: space-around;
+            position: fixed;
+            top: -6px;
+            left: 0;
+            width: 100%;
+            z-index: 40;
+            pointer-events: none;
+            overflow: hidden;
+            height: 28px;
+        }
+
+        .light-bulb {
+            width: 12px;
+            height: 18px;
+            border-radius: 50%;
+            position: relative;
+            animation: twinkle 1.8s infinite alternate;
+        }
+
+        .light-bulb::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 3px;
+            width: 6px;
+            height: 5px;
+            background: #27272a;
+            border-radius: 2px;
+        }
+
+        .light-red { background: #ef4444; box-shadow: 0 2px 12px #ef4444; animation-delay: 0s; }
+        .light-gold { background: #facc15; box-shadow: 0 2px 12px #facc15; animation-delay: 0.4s; }
+        .light-green { background: #10b981; box-shadow: 0 2px 12px #10b981; animation-delay: 0.8s; }
+        .light-blue { background: #38bdf8; box-shadow: 0 2px 12px #38bdf8; animation-delay: 1.2s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.45; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.08); }
+        }
+
+        /* Lienzo de nieve */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        /* Borde estilo bastón de caramelo sutil */
+        .candy-stripe-top {
+            background: repeating-linear-gradient(
+                45deg,
+                #dc2626,
+                #dc2626 10px,
+                #f8fafc 10px,
+                #f8fafc 20px,
+                #059669 20px,
+                #059669 30px
+            );
+            height: 4px;
         }
 
         /* Transición suave para listas desplegables */
@@ -76,31 +164,65 @@
             visibility: visible;
             transform: translateY(0);
         }
+
+        /* Tarjetas con efecto cristal invernal */
+        .festive-card {
+            background: rgba(17, 26, 22, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(250, 204, 21, 0.16);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+        }
+
+        .festive-card:hover {
+            border-color: rgba(250, 204, 21, 0.32);
+        }
     </style>
 </head>
 
-<body class="min-h-screen flex flex-col justify-between p-4 md:p-8">
+<body class="min-h-screen flex flex-col justify-between p-4 md:p-8 pt-8 md:pt-10 relative">
 
-    <header class="max-w-7xl mx-auto w-full mb-8">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-zinc-800 pb-5">
-            <div class="flex items-center gap-3">
-                <div class="bg-teal-500/10 p-3 rounded-2xl border border-teal-500/20 text-teal-400">
-                    <i class="fa-solid fa-calculator text-2xl"></i>
+    <!-- Guirnalda de luces navideñas -->
+    <div class="christmas-lights" id="lightsContainer" aria-hidden="true"></div>
+
+    <!-- Efecto de nieve suave -->
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+    <header class="max-w-7xl mx-auto w-full mb-8 relative z-10">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-amber-500/20 pb-5">
+            <div class="flex items-center gap-3.5">
+                <div class="relative bg-gradient-to-br from-red-600 to-red-800 p-3.5 rounded-2xl border border-amber-400/40 text-amber-300 shadow-lg shadow-red-900/40">
+                    <i class="fa-solid fa-sleigh text-2xl"></i>
+                    <span class="absolute -top-2 -right-2 text-xs bg-emerald-600 text-white w-5 h-5 rounded-full flex items-center justify-center border border-amber-300 shadow">
+                        <i class="fa-solid fa-snowflake text-[10px]"></i>
+                    </span>
                 </div>
                 <div>
-                    <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-white flex items-center gap-2">
-                        Vinocalcu <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">v1.16</span>
+                    <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-white flex flex-wrap items-center gap-2">
+                        <span>Vinocalcu</span>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-600/30 text-amber-300 border border-amber-400/40">
+                            v1.16 🎄
+                        </span>
+                        <span class="font-festive text-xl md:text-2xl text-amber-400 tracking-wider ml-1">
+                            ¡Felices Fiestas!
+                        </span>
                     </h1>
-                    <p class="text-xs text-zinc-400">Simulador de Pagos, Tarjetas, Cuotas y Credinovi</p>
+                    <p class="text-xs text-emerald-200/70">Simulador Navideño de Pagos, Tarjetas, Cuotas y Credinovi</p>
                 </div>
             </div>
 
-            <!-- Acciones del Encabezado: IVA y Botón de Redirección -->
-            <div class="flex flex-wrap items-center gap-3">
+            <!-- Acciones del Encabezado: Nieve, IVA y Botón de Redirección -->
+            <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2.5">
+                <!-- Botón Toggle Nieve -->
+                <button onclick="toggleSnow()" id="snowToggleBtn" title="Activar/Desactivar Nieve"
+                    class="flex items-center gap-1.5 bg-emerald-950/80 hover:bg-emerald-900 text-amber-300 px-3 py-2 rounded-xl border border-amber-500/30 text-xs font-semibold transition">
+                    <i class="fa-regular fa-snowflake animate-spin" style="animation-duration: 8s;"></i>
+                    <span id="snowBtnText">Nieve: ON</span>
+                </button>
+
                 <!-- Ajuste de IVA (Fijo al 15%) -->
-                <div class="flex items-center gap-2 bg-zinc-800/80 p-2 px-3 rounded-xl border border-zinc-700/60 text-sm">
-                    <label for="ivaRate" class="text-zinc-400 font-medium text-xs sm:text-sm">Tasa IVA:</label>
-                    <select id="ivaRate" onchange="myFunction()" class="bg-zinc-900 text-teal-400 font-bold rounded-lg px-2 py-1 outline-none border border-zinc-700 focus:border-teal-500 text-xs sm:text-sm">
+                <div class="flex items-center gap-2 bg-emerald-950/80 p-2 px-3 rounded-xl border border-emerald-700/50 text-sm">
+                    <label for="ivaRate" class="text-emerald-200/80 font-medium text-xs sm:text-sm">Tasa IVA:</label>
+                    <select id="ivaRate" onchange="myFunction()" class="bg-[#0b1310] text-amber-400 font-bold rounded-lg px-2 py-1 outline-none border border-amber-500/30 focus:border-amber-400 text-xs sm:text-sm">
                         <option value="1.15" selected>15% (1.15)</option>
                     </select>
                 </div>
@@ -109,93 +231,100 @@
                 <a href="https://khrisparrales.github.io/noviclaro/" 
                    target="_blank" 
                    rel="noopener noreferrer" 
-                   class="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-200 shadow-lg shadow-teal-500/20 hover:shadow-teal-500/30 active:scale-95 group">
-                    <i class="fa-solid fa-globe text-zinc-900 group-hover:rotate-12 transition-transform"></i>
+                   class="flex items-center gap-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-200 shadow-lg shadow-red-600/30 border border-amber-400/40 active:scale-95 group">
+                    <i class="fa-solid fa-gift text-amber-300 group-hover:bounce transition-transform"></i>
                     <span>Ir a NoviClaro</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-amber-200"></i>
                 </a>
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <main class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 relative z-10">
 
         <!-- COLUMNA 1: Ingreso de Valor Base y Resumen Sin Cuotas -->
-        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between shadow-xl">
-            <div>
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-money-bill-wave text-teal-400"></i> Entrada
-                    </h2>
-                    <span class="text-xs text-zinc-500">Valor Inicial</span>
-                </div>
-
-                <div class="space-y-4">
-                    <div>
-                        <label for="base" class="block text-xs font-medium text-zinc-400 mb-1">Monto Base ($)</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-400 font-bold">$</span>
-                            <input type="text" id="base" autofocus placeholder="0.00" oninput="myFunction()" onkeyup="if(event.key==='Enter'){myFunction()}"
-                                class="w-full pl-8 pr-10 py-3 bg-zinc-800 text-white rounded-xl border border-zinc-700 focus:border-teal-400 focus:ring-1 focus:ring-teal-400 text-lg font-semibold outline-none transition" />
-                            <button onclick="clearInput()" title="Limpiar" class="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-500 hover:text-zinc-300">
-                                <i class="fa-solid fa-xmark"></i>
-                            </button>
-                        </div>
+        <section class="festive-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all">
+            <div class="candy-stripe-top"></div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-sack-dollar text-amber-400"></i> Entrada
+                        </h2>
+                        <span class="text-xs text-amber-300/80 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">Valor Inicial</span>
                     </div>
 
-                    <!-- Botones de acceso rápido -->
-                    <div class="flex gap-2">
-                        <button onclick="setQuickVal(100)" class="flex-1 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-300 rounded-lg border border-zinc-700 font-medium transition">$100</button>
-                        <button onclick="setQuickVal(250)" class="flex-1 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-300 rounded-lg border border-zinc-700 font-medium transition">$250</button>
-                        <button onclick="setQuickVal(500)" class="flex-1 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-300 rounded-lg border border-zinc-700 font-medium transition">$500</button>
-                    </div>
-
-                    <button onclick="myFunction()" id="btnfunction" class="w-full py-3 bg-teal-500 hover:bg-teal-400 text-zinc-950 font-bold rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-teal-500/20 active:scale-[0.98]">
-                        <i class="fa-solid fa-calculator"></i> Calcular Todo
-                    </button>
-                </div>
-
-                <hr class="my-5 border-zinc-800" />
-
-                <!-- Resultados Directos (Sin Cuotas) -->
-                <h3 class="text-sm font-semibold text-zinc-300 mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-receipt text-teal-400"></i> Sin Cuotas / Contado
-                </h3>
-
-                <div class="space-y-3 text-sm">
-                    <div class="bg-zinc-800/60 p-3 rounded-xl border border-zinc-800">
-                        <div class="text-xs text-zinc-400 mb-1">Base Sin IVA:</div>
-                        <div class="flex justify-between items-center">
-                            <span id="baseiva" class="text-lg font-bold text-teal-300">$0.00</span>
-                            <button onclick="copyText('baseiva')" class="text-xs text-zinc-500 hover:text-teal-400 transition" title="Copiar Base Sin IVA"><i class="fa-regular fa-copy"></i></button>
-                        </div>
-                    </div>
-
-                    <div class="bg-zinc-800/60 p-3 rounded-xl border border-zinc-800">
-                        <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
-                            <span>Débito (+4%):</span>
-                            <div class="flex items-center gap-1">
-                                <span>sin IVA:</span>
-                                <strong id="debitoSinIva" class="text-teal-300 font-semibold">$0.00</strong>
-                                <button onclick="copyText('debitoSinIva')" class="text-zinc-500 hover:text-teal-400 transition" title="Copiar Débito sin IVA"><i class="fa-regular fa-copy"></i></button>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="base" class="block text-xs font-medium text-emerald-200/80 mb-1">Monto Base ($)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-amber-400 font-bold">$</span>
+                                <input type="text" id="base" autofocus placeholder="0.00" oninput="myFunction()" onkeyup="if(event.key==='Enter'){myFunction()}"
+                                    class="w-full pl-8 pr-10 py-3 bg-[#0c1612] text-white rounded-xl border border-emerald-700/60 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 text-lg font-semibold outline-none transition placeholder-zinc-600" />
+                                <button onclick="clearInput()" title="Limpiar" class="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-400 hover:text-red-400 transition">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
                             </div>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <span id="resultadosumatotal" class="font-semibold text-white text-base">$0.00</span>
+
+                        <!-- Botones de acceso rápido -->
+                        <div class="flex gap-2">
+                            <button onclick="setQuickVal(100)" class="flex-1 py-1.5 bg-emerald-950/70 hover:bg-red-900/50 text-xs text-amber-200 rounded-lg border border-emerald-700/50 hover:border-amber-400/40 font-medium transition">$100</button>
+                            <button onclick="setQuickVal(250)" class="flex-1 py-1.5 bg-emerald-950/70 hover:bg-red-900/50 text-xs text-amber-200 rounded-lg border border-emerald-700/50 hover:border-amber-400/40 font-medium transition">$250</button>
+                            <button onclick="setQuickVal(500)" class="flex-1 py-1.5 bg-emerald-950/70 hover:bg-red-900/50 text-xs text-amber-200 rounded-lg border border-emerald-700/50 hover:border-amber-400/40 font-medium transition">$500</button>
                         </div>
+
+                        <button onclick="myFunction()" id="btnfunction" class="w-full py-3 bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/50 border border-amber-300/30 active:scale-[0.98]">
+                            <i class="fa-solid fa-holly-berry text-red-200"></i> Calcular Todo
+                        </button>
+
+                        <button onclick="copyMiniProforma()" id="btnProforma" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-zinc-950 font-bold rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-amber-900/30 border border-amber-200/50 active:scale-[0.98] text-sm">
+                            <i class="fa-solid fa-file-invoice-dollar"></i> Copiar Mini Proforma
+                        </button>
                     </div>
 
-                    <div class="bg-zinc-800/60 p-3 rounded-xl border border-zinc-800">
-                        <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
-                            <span>Corriente (+6%):</span>
-                            <div class="flex items-center gap-1">
-                                <span>sin IVA:</span>
-                                <strong id="corrienteSinIva" class="text-teal-300 font-semibold">$0.00</strong>
-                                <button onclick="copyText('corrienteSinIva')" class="text-zinc-500 hover:text-teal-400 transition" title="Copiar Corriente sin IVA"><i class="fa-regular fa-copy"></i></button>
+                    <hr class="my-5 border-emerald-800/50" />
+
+                    <!-- Resultados Directos (Sin Cuotas) -->
+                    <h3 class="text-sm font-semibold text-amber-300 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-receipt text-red-400"></i> Sin Cuotas / Contado
+                    </h3>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-[#0d1814]/90 p-3 rounded-xl border border-emerald-800/50">
+                            <div class="text-xs text-emerald-200/70 mb-1">Base Sin IVA:</div>
+                            <div class="flex justify-between items-center">
+                                <span id="baseiva" class="text-lg font-bold text-amber-300">$0.00</span>
+                                <button onclick="copyText('baseiva')" class="text-xs text-zinc-400 hover:text-amber-300 transition" title="Copiar Base Sin IVA"><i class="fa-regular fa-copy"></i></button>
                             </div>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <span id="resultadosumaporcentaje" class="font-semibold text-white text-base">$0.00</span>
+
+                        <div class="bg-[#0d1814]/90 p-3 rounded-xl border border-emerald-800/50">
+                            <div class="flex justify-between items-center text-xs text-emerald-200/70 mb-1">
+                                <span>Débito (+4%):</span>
+                                <div class="flex items-center gap-1">
+                                    <span>sin IVA:</span>
+                                    <strong id="debitoSinIva" class="text-emerald-400 font-semibold">$0.00</strong>
+                                    <button onclick="copyText('debitoSinIva')" class="text-zinc-400 hover:text-amber-300 transition" title="Copiar Débito sin IVA"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span id="resultadosumatotal" class="font-semibold text-white text-base">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#0d1814]/90 p-3 rounded-xl border border-emerald-800/50">
+                            <div class="flex justify-between items-center text-xs text-emerald-200/70 mb-1">
+                                <span>Corriente (+6%):</span>
+                                <div class="flex items-center gap-1">
+                                    <span>sin IVA:</span>
+                                    <strong id="corrienteSinIva" class="text-emerald-400 font-semibold">$0.00</strong>
+                                    <button onclick="copyText('corrienteSinIva')" class="text-zinc-400 hover:text-amber-300 transition" title="Copiar Corriente sin IVA"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span id="resultadosumaporcentaje" class="font-semibold text-white text-base">$0.00</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -203,266 +332,363 @@
         </section>
 
         <!-- COLUMNA 2: Cuotas Fijas Estándar (Diferidos) -->
-        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-credit-card text-teal-400"></i> Cuotas Fijas
-                    </h2>
-                    <span class="text-xs text-zinc-500">Tarjetas</span>
+        <section class="festive-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all">
+            <div class="h-1 bg-gradient-to-r from-emerald-500 via-amber-400 to-emerald-500"></div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-credit-card text-emerald-400"></i> Cuotas Fijas
+                        </h2>
+                        <span class="text-xs text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Tarjetas</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- 12 Meses -->
+                        <div class="p-3 bg-[#0d1814]/90 rounded-xl border border-emerald-800/50 hover:border-amber-400/40 transition">
+                            <div class="flex justify-between items-center text-xs text-emerald-200/70 mb-1">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-star text-[9px] text-amber-400"></i> 12 Meses (+18%)</span>
+                                <div class="flex items-center gap-1 text-[11px]">
+                                    <span>sin IVA:</span>
+                                    <strong id="c12SinIva" class="text-emerald-400 font-semibold">$0.00</strong>
+                                    <button onclick="copyText('c12SinIva')" class="text-zinc-400 hover:text-amber-300 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span id="resultado12c" class="font-semibold text-white text-sm">$0.00</span>
+                                <div class="flex items-center gap-1">
+                                    <span id="cuota12c" class="text-base font-bold text-amber-300">$0.00 / mes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 9 Meses -->
+                        <div class="p-3 bg-[#0d1814]/90 rounded-xl border border-emerald-800/50 hover:border-amber-400/40 transition">
+                            <div class="flex justify-between items-center text-xs text-emerald-200/70 mb-1">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-star text-[9px] text-amber-400"></i> 9 Meses (+15%)</span>
+                                <div class="flex items-center gap-1 text-[11px]">
+                                    <span>sin IVA:</span>
+                                    <strong id="c9SinIva" class="text-emerald-400 font-semibold">$0.00</strong>
+                                    <button onclick="copyText('c9SinIva')" class="text-zinc-400 hover:text-amber-300 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span id="resultado9c" class="font-semibold text-white text-sm">$0.00</span>
+                                <div class="flex items-center gap-1">
+                                    <span id="cuota9c" class="text-base font-bold text-amber-300">$0.00 / mes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6 Meses -->
+                        <div class="p-3 bg-[#0d1814]/90 rounded-xl border border-emerald-800/50 hover:border-amber-400/40 transition">
+                            <div class="flex justify-between items-center text-xs text-emerald-200/70 mb-1">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-star text-[9px] text-amber-400"></i> 6 Meses (+12%)</span>
+                                <div class="flex items-center gap-1 text-[11px]">
+                                    <span>sin IVA:</span>
+                                    <strong id="c6SinIva" class="text-emerald-400 font-semibold">$0.00</strong>
+                                    <button onclick="copyText('c6SinIva')" class="text-zinc-400 hover:text-amber-300 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span id="resultado6c" class="font-semibold text-white text-sm">$0.00</span>
+                                <div class="flex items-center gap-1">
+                                    <span id="cuota6c" class="text-base font-bold text-amber-300">$0.00 / mes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3 Meses -->
+                        <div class="p-3 bg-[#0d1814]/90 rounded-xl border border-emerald-800/50 hover:border-amber-400/40 transition">
+                            <div class="flex justify-between items-center text-xs text-emerald-200/70 mb-1">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-star text-[9px] text-amber-400"></i> 3 Meses (+9%)</span>
+                                <div class="flex items-center gap-1 text-[11px]">
+                                    <span>sin IVA:</span>
+                                    <strong id="c3SinIva" class="text-emerald-400 font-semibold">$0.00</strong>
+                                    <button onclick="copyText('c3SinIva')" class="text-zinc-400 hover:text-amber-300 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span id="resultado3c" class="font-semibold text-white text-sm">$0.00</span>
+                                <div class="flex items-center gap-1">
+                                    <span id="cuota3c" class="text-base font-bold text-amber-300">$0.00 / mes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="space-y-3">
-                    <!-- 12 Meses -->
-                    <div class="p-3 bg-zinc-800/60 rounded-xl border border-zinc-800 hover:border-zinc-700 transition">
-                        <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
-                            <span>12 Meses (+18%)</span>
-                            <div class="flex items-center gap-1 text-[11px]">
-                                <span>sin IVA:</span>
-                                <strong id="c12SinIva" class="text-teal-300 font-semibold">$0.00</strong>
-                                <button onclick="copyText('c12SinIva')" class="text-zinc-500 hover:text-teal-400 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy"></i></button>
-                            </div>
-                        </div>
-                        <div class="flex justify-between items-baseline">
-                            <span id="resultado12c" class="font-semibold text-white text-sm">$0.00</span>
-                            <div class="flex items-center gap-1">
-                                <span id="cuota12c" class="text-base font-bold text-teal-300">$0.00 / mes</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 9 Meses -->
-                    <div class="p-3 bg-zinc-800/60 rounded-xl border border-zinc-800 hover:border-zinc-700 transition">
-                        <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
-                            <span>9 Meses (+15%)</span>
-                            <div class="flex items-center gap-1 text-[11px]">
-                                <span>sin IVA:</span>
-                                <strong id="c9SinIva" class="text-teal-300 font-semibold">$0.00</strong>
-                                <button onclick="copyText('c9SinIva')" class="text-zinc-500 hover:text-teal-400 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy"></i></button>
-                            </div>
-                        </div>
-                        <div class="flex justify-between items-baseline">
-                            <span id="resultado9c" class="font-semibold text-white text-sm">$0.00</span>
-                            <div class="flex items-center gap-1">
-                                <span id="cuota9c" class="text-base font-bold text-teal-300">$0.00 / mes</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 6 Meses -->
-                    <div class="p-3 bg-zinc-800/60 rounded-xl border border-zinc-800 hover:border-zinc-700 transition">
-                        <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
-                            <span>6 Meses (+12%)</span>
-                            <div class="flex items-center gap-1 text-[11px]">
-                                <span>sin IVA:</span>
-                                <strong id="c6SinIva" class="text-teal-300 font-semibold">$0.00</strong>
-                                <button onclick="copyText('c6SinIva')" class="text-zinc-500 hover:text-teal-400 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy"></i></button>
-                            </div>
-                        </div>
-                        <div class="flex justify-between items-baseline">
-                            <span id="resultado6c" class="font-semibold text-white text-sm">$0.00</span>
-                            <div class="flex items-center gap-1">
-                                <span id="cuota6c" class="text-base font-bold text-teal-300">$0.00 / mes</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 3 Meses -->
-                    <div class="p-3 bg-zinc-800/60 rounded-xl border border-zinc-800 hover:border-zinc-700 transition">
-                        <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
-                            <span>3 Meses (+9%)</span>
-                            <div class="flex items-center gap-1 text-[11px]">
-                                <span>sin IVA:</span>
-                                <strong id="c3SinIva" class="text-teal-300 font-semibold">$0.00</strong>
-                                <button onclick="copyText('c3SinIva')" class="text-zinc-500 hover:text-teal-400 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy"></i></button>
-                            </div>
-                        </div>
-                        <div class="flex justify-between items-baseline">
-                            <span id="resultado3c" class="font-semibold text-white text-sm">$0.00</span>
-                            <div class="flex items-center gap-1">
-                                <span id="cuota3c" class="text-base font-bold text-teal-300">$0.00 / mes</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <p class="text-xs text-emerald-300/60 mt-4 text-center flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-snowflake text-[10px]"></i> Aplica para Datafast / Medianet diferido con interés.
+                </p>
             </div>
-            <p class="text-xs text-zinc-500 mt-4 text-center">Aplica para Datafast / Medianet diferido con interés.</p>
         </section>
 
-        <!-- COLUMNA 3: CÁLCULO CREDINOVI -->
-        <section class="bg-gradient-to-b from-teal-950/30 to-zinc-900 border border-teal-500/30 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
-            <div class="absolute -top-12 -right-12 w-28 h-28 bg-teal-500/10 rounded-full blur-xl pointer-events-none"></div>
+        <!-- COLUMNA 3: CÁLCULO CREDINOVI (Estilo Regalo Especial Navideño) -->
+        <section class="bg-gradient-to-b from-red-950/75 via-[#181214] to-[#0d1714] border border-red-500/40 rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between relative">
+            <div class="h-1 bg-gradient-to-r from-red-500 via-amber-300 to-red-500"></div>
+            <div class="absolute -top-12 -right-12 w-32 h-32 bg-red-500/15 rounded-full blur-2xl pointer-events-none"></div>
 
-            <div>
-                <div class="flex items-center justify-between mb-2">
-                    <h2 class="text-lg font-bold text-teal-300 flex items-center gap-2">
-                        <i class="fa-solid fa-chart-line text-teal-400"></i> Credinovi
-                    </h2>
-                    <span class="text-xs bg-teal-500/20 text-teal-300 font-semibold px-2 py-0.5 rounded border border-teal-500/30">+80% Base</span>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-lg font-bold text-amber-300 flex items-center gap-2">
+                            <i class="fa-solid fa-gifts text-red-400"></i> Credinovi
+                        </h2>
+                        <span class="text-xs bg-red-600/30 text-amber-200 font-semibold px-2 py-0.5 rounded-full border border-amber-400/30">+80% Base</span>
+                    </div>
+                    
+                    <div class="text-xs text-red-200/80 mb-4 flex items-center justify-between">
+                        <span>Monto Base Credinovi:</span>
+                        <span class="inline-flex items-center gap-1.5 bg-red-950/90 px-2.5 py-1 rounded-lg border border-amber-400/30">
+                            <strong id="credinoviBaseVal" class="text-amber-300 font-bold">$0.00</strong>
+                            <button onclick="copyText('credinoviBaseVal')" class="text-xs text-red-200 hover:text-amber-300 transition" title="Copiar Base Credinovi"><i class="fa-regular fa-copy"></i></button>
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- Credinovi 6 Meses (+4.58%) -->
+                        <div class="p-3 bg-[#140d0f]/85 rounded-xl border border-red-500/25 hover:border-amber-400/40 transition">
+                            <div class="flex justify-between items-center text-xs text-red-200/70 mb-1">
+                                <span class="font-medium text-white">6 Meses (+4.58%)</span>
+                                <span class="text-amber-400 font-semibold">Cuota</span>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <div class="text-xs text-zinc-300">
+                                    Total: <span id="cn6Total" class="font-semibold text-white">$0.00</span>
+                                    <div class="text-[10px] text-red-200/70 flex items-center gap-1">
+                                        sin IVA: <span id="cn6SinIva" class="text-emerald-400 font-semibold">$0.00</span>
+                                        <button onclick="copyText('cn6SinIva')" class="text-zinc-400 hover:text-amber-300 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy text-[10px]"></i></button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span id="cn6Cuota" class="text-base font-bold text-amber-300">$0.00 /m</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Credinovi 12 Meses (+8.60%) -->
+                        <div class="p-3 bg-[#140d0f]/85 rounded-xl border border-red-500/25 hover:border-amber-400/40 transition">
+                            <div class="flex justify-between items-center text-xs text-red-200/70 mb-1">
+                                <span class="font-medium text-white">12 Meses (+8.60%)</span>
+                                <span class="text-amber-400 font-semibold">Cuota</span>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <div class="text-xs text-zinc-300">
+                                    Total: <span id="cn12Total" class="font-semibold text-white">$0.00</span>
+                                    <div class="text-[10px] text-red-200/70 flex items-center gap-1">
+                                        sin IVA: <span id="cn12SinIva" class="text-emerald-400 font-semibold">$0.00</span>
+                                        <button onclick="copyText('cn12SinIva')" class="text-zinc-400 hover:text-amber-300 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy text-[10px]"></i></button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span id="cn12Cuota" class="text-base font-bold text-amber-300">$0.00 /m</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Credinovi 18 Meses (+12.86%) -->
+                        <div class="p-3 bg-[#140d0f]/85 rounded-xl border border-red-500/25 hover:border-amber-400/40 transition">
+                            <div class="flex justify-between items-center text-xs text-red-200/70 mb-1">
+                                <span class="font-medium text-white">18 Meses (+12.86%)</span>
+                                <span class="text-amber-400 font-semibold">Cuota</span>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <div class="text-xs text-zinc-300">
+                                    Total: <span id="cn18Total" class="font-semibold text-white">$0.00</span>
+                                    <div class="text-[10px] text-red-200/70 flex items-center gap-1">
+                                        sin IVA: <span id="cn18SinIva" class="text-emerald-400 font-semibold">$0.00</span>
+                                        <button onclick="copyText('cn18SinIva')" class="text-zinc-400 hover:text-amber-300 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy text-[10px]"></i></button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span id="cn18Cuota" class="text-base font-bold text-amber-300">$0.00 /m</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Credinovi 24 Meses (+17.12%) -->
+                        <div class="p-3 bg-[#140d0f]/85 rounded-xl border border-red-500/25 hover:border-amber-400/40 transition">
+                            <div class="flex justify-between items-center text-xs text-red-200/70 mb-1">
+                                <span class="font-medium text-white">24 Meses (+17.12%)</span>
+                                <span class="text-amber-400 font-semibold">Cuota</span>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <div class="text-xs text-zinc-300">
+                                    Total: <span id="cn24Total" class="font-semibold text-white">$0.00</span>
+                                    <div class="text-[10px] text-red-200/70 flex items-center gap-1">
+                                        sin IVA: <span id="cn24SinIva" class="text-emerald-400 font-semibold">$0.00</span>
+                                        <button onclick="copyText('cn24SinIva')" class="text-zinc-400 hover:text-amber-300 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy text-[10px]"></i></button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span id="cn24Cuota" class="text-base font-bold text-amber-300">$0.00 /m</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                
-                <div class="text-xs text-zinc-400 mb-4 flex items-center justify-between">
-                    <span>Monto Base Credinovi:</span>
-                    <span class="inline-flex items-center gap-1 bg-teal-500/10 px-2 py-0.5 rounded border border-teal-500/20">
-                        <strong id="credinoviBaseVal" class="text-white font-bold">$0.00</strong>
-                        <button onclick="copyText('credinoviBaseVal')" class="text-xs text-zinc-400 hover:text-teal-300 transition" title="Copiar Base Credinovi"><i class="fa-regular fa-copy"></i></button>
-                    </span>
-                </div>
-
-                <div class="space-y-3">
-                    <!-- Credinovi 6 Meses (+4.58%) -->
-                    <div class="p-3 bg-zinc-900/80 rounded-xl border border-teal-500/20 hover:border-teal-500/40 transition">
-                        <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
-                            <span class="font-medium text-zinc-200">6 Meses (+4.58%)</span>
-                            <span class="text-teal-400 font-semibold">Cuota</span>
-                        </div>
-                        <div class="flex justify-between items-baseline">
-                            <div class="text-xs text-zinc-300">
-                                Total: <span id="cn6Total" class="font-semibold text-white">$0.00</span>
-                                <div class="text-[10px] text-zinc-400 flex items-center gap-1">
-                                    sin IVA: <span id="cn6SinIva" class="text-teal-300 font-semibold">$0.00</span>
-                                    <button onclick="copyText('cn6SinIva')" class="text-zinc-500 hover:text-teal-400 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy text-[10px]"></i></button>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1">
-                                <span id="cn6Cuota" class="text-base font-bold text-teal-300">$0.00 /m</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Credinovi 12 Meses (+8.60%) -->
-                    <div class="p-3 bg-zinc-900/80 rounded-xl border border-teal-500/20 hover:border-teal-500/40 transition">
-                        <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
-                            <span class="font-medium text-zinc-200">12 Meses (+8.60%)</span>
-                            <span class="text-teal-400 font-semibold">Cuota</span>
-                        </div>
-                        <div class="flex justify-between items-baseline">
-                            <div class="text-xs text-zinc-300">
-                                Total: <span id="cn12Total" class="font-semibold text-white">$0.00</span>
-                                <div class="text-[10px] text-zinc-400 flex items-center gap-1">
-                                    sin IVA: <span id="cn12SinIva" class="text-teal-300 font-semibold">$0.00</span>
-                                    <button onclick="copyText('cn12SinIva')" class="text-zinc-500 hover:text-teal-400 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy text-[10px]"></i></button>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1">
-                                <span id="cn12Cuota" class="text-base font-bold text-teal-300">$0.00 /m</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Credinovi 18 Meses (+12.86%) -->
-                    <div class="p-3 bg-zinc-900/80 rounded-xl border border-teal-500/20 hover:border-teal-500/40 transition">
-                        <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
-                            <span class="font-medium text-zinc-200">18 Meses (+12.86%)</span>
-                            <span class="text-teal-400 font-semibold">Cuota</span>
-                        </div>
-                        <div class="flex justify-between items-baseline">
-                            <div class="text-xs text-zinc-300">
-                                Total: <span id="cn18Total" class="font-semibold text-white">$0.00</span>
-                                <div class="text-[10px] text-zinc-400 flex items-center gap-1">
-                                    sin IVA: <span id="cn18SinIva" class="text-teal-300 font-semibold">$0.00</span>
-                                    <button onclick="copyText('cn18SinIva')" class="text-zinc-500 hover:text-teal-400 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy text-[10px]"></i></button>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1">
-                                <span id="cn18Cuota" class="text-base font-bold text-teal-300">$0.00 /m</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Credinovi 24 Meses (+17.12%) -->
-                    <div class="p-3 bg-zinc-900/80 rounded-xl border border-teal-500/20 hover:border-teal-500/40 transition">
-                        <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
-                            <span class="font-medium text-zinc-200">24 Meses (+17.12%)</span>
-                            <span class="text-teal-400 font-semibold">Cuota</span>
-                        </div>
-                        <div class="flex justify-between items-baseline">
-                            <div class="text-xs text-zinc-300">
-                                Total: <span id="cn24Total" class="font-semibold text-white">$0.00</span>
-                                <div class="text-[10px] text-zinc-400 flex items-center gap-1">
-                                    sin IVA: <span id="cn24SinIva" class="text-teal-300 font-semibold">$0.00</span>
-                                    <button onclick="copyText('cn24SinIva')" class="text-zinc-500 hover:text-teal-400 transition" title="Copiar sin IVA"><i class="fa-regular fa-copy text-[10px]"></i></button>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1">
-                                <span id="cn24Cuota" class="text-base font-bold text-teal-300">$0.00 /m</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <p class="text-[11px] text-amber-300/80 mt-3 text-center">✨ Financiamiento especial Credinovi ✨</p>
             </div>
-            <p class="text-[11px] text-teal-400/70 mt-3 text-center">Financiamiento especial Credinovi</p>
         </section>
 
         <!-- COLUMNA 4: Clasificación por Bancos y Redes -->
-        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-building-columns text-teal-400"></i> Redes Bancarias
-                    </h2>
-                    <span class="text-xs text-zinc-500">Guía POS</span>
-                </div>
-
-                <div class="space-y-4">
-                    <!-- DATAFAST Accordion -->
-                    <div class="border border-zinc-800 rounded-xl overflow-hidden bg-zinc-800/40">
-                        <button onclick="toggleAccordion('datafast-list', 'datafast-icon')" class="w-full p-3 bg-zinc-800/80 hover:bg-zinc-800 flex justify-between items-center text-teal-400 font-bold text-sm transition">
-                            <span class="flex items-center gap-2"><i class="fa-solid fa-credit-card text-xs"></i> DATAFAST</span>
-                            <i id="datafast-icon" class="fa-solid fa-chevron-down rotate-chevron open text-xs"></i>
-                        </button>
-                        <div id="datafast-list" class="accordion-content open px-3 py-2 bg-zinc-900/50">
-                            <ul class="divide-y divide-zinc-800/80 text-xs text-zinc-300">
-                                <li class="py-2 flex items-center justify-between"><span>BANCO PICHINCHA</span> <i class="fa-solid fa-check text-teal-500 text-[10px]"></i></li>
-                                <li class="py-2 flex items-center justify-between"><span>BANCO PACIFICO</span> <i class="fa-solid fa-check text-teal-500 text-[10px]"></i></li>
-                                <li class="py-2 flex items-center justify-between"><span>BANCO GUAYAQUIL</span> <i class="fa-solid fa-check text-teal-500 text-[10px]"></i></li>
-                                <li class="py-2 flex items-center justify-between"><span>DINERS CLUB</span> <i class="fa-solid fa-check text-teal-500 text-[10px]"></i></li>
-                                <li class="py-2 flex items-center justify-between"><span>TITANIUM</span> <i class="fa-solid fa-check text-teal-500 text-[10px]"></i></li>
-                            </ul>
-                        </div>
+        <section class="festive-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all">
+            <div class="candy-stripe-top"></div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-tree text-emerald-400"></i> Redes Bancarias
+                        </h2>
+                        <span class="text-xs text-amber-300/80 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">Guía POS</span>
                     </div>
 
-                    <!-- MEDIANET Accordion -->
-                    <div class="border border-zinc-800 rounded-xl overflow-hidden bg-zinc-800/40">
-                        <button onclick="toggleAccordion('medianet-list', 'medianet-icon')" class="w-full p-3 bg-zinc-800/80 hover:bg-zinc-800 flex justify-between items-center text-teal-400 font-bold text-sm transition">
-                            <span class="flex items-center gap-2"><i class="fa-solid fa-network-wired text-xs"></i> MEDIANET</span>
-                            <i id="medianet-icon" class="fa-solid fa-chevron-down rotate-chevron open text-xs"></i>
-                        </button>
-                        <div id="medianet-list" class="accordion-content open px-3 py-2 bg-zinc-900/50">
-                            <ul class="divide-y divide-zinc-800/80 text-xs text-zinc-300">
-                                <li class="py-2 flex items-center justify-between"><span>BANCO BOLIVARIANO</span> <i class="fa-solid fa-check text-teal-500 text-[10px]"></i></li>
-                                <li class="py-2 flex items-center justify-between"><span>BANCO PRODUBANCO</span> <i class="fa-solid fa-check text-teal-500 text-[10px]"></i></li>
-                                <li class="py-2 flex items-center justify-between"><span>BANCO INTERNACIONAL</span> <i class="fa-solid fa-check text-teal-500 text-[10px]"></i></li>
-                                <li class="py-2 flex items-center justify-between"><span>BANCO AMAZONAS</span> <i class="fa-solid fa-check text-teal-500 text-[10px]"></i></li>
-                                <li class="py-2 flex items-center justify-between"><span>BANCO SOLIDARIO - ALIA</span> <i class="fa-solid fa-check text-teal-500 text-[10px]"></i></li>
-                            </ul>
+                    <div class="space-y-4">
+                        <!-- DATAFAST Accordion -->
+                        <div class="border border-emerald-800/60 rounded-xl overflow-hidden bg-[#0d1814]/80">
+                            <button onclick="toggleAccordion('datafast-list', 'datafast-icon')" class="w-full p-3 bg-gradient-to-r from-red-900/50 to-emerald-950/60 hover:from-red-900/70 flex justify-between items-center text-amber-300 font-bold text-sm transition">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-credit-card text-red-400 text-xs"></i> DATAFAST</span>
+                                <i id="datafast-icon" class="fa-solid fa-chevron-down rotate-chevron open text-xs"></i>
+                            </button>
+                            <div id="datafast-list" class="accordion-content open px-3 py-2 bg-[#0a1310]/70">
+                                <ul class="divide-y divide-emerald-900/60 text-xs text-emerald-100/90">
+                                    <li class="py-2 flex items-center justify-between"><span>BANCO PICHINCHA</span> <i class="fa-solid fa-star text-amber-400 text-[10px]"></i></li>
+                                    <li class="py-2 flex items-center justify-between"><span>BANCO PACIFICO</span> <i class="fa-solid fa-star text-amber-400 text-[10px]"></i></li>
+                                    <li class="py-2 flex items-center justify-between"><span>BANCO GUAYAQUIL</span> <i class="fa-solid fa-star text-amber-400 text-[10px]"></i></li>
+                                    <li class="py-2 flex items-center justify-between"><span>DINERS CLUB</span> <i class="fa-solid fa-star text-amber-400 text-[10px]"></i></li>
+                                    <li class="py-2 flex items-center justify-between"><span>TITANIUM</span> <i class="fa-solid fa-star text-amber-400 text-[10px]"></i></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- MEDIANET Accordion -->
+                        <div class="border border-emerald-800/60 rounded-xl overflow-hidden bg-[#0d1814]/80">
+                            <button onclick="toggleAccordion('medianet-list', 'medianet-icon')" class="w-full p-3 bg-gradient-to-r from-emerald-900/60 to-red-950/50 hover:from-emerald-900/80 flex justify-between items-center text-amber-300 font-bold text-sm transition">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-network-wired text-emerald-400 text-xs"></i> MEDIANET</span>
+                                <i id="medianet-icon" class="fa-solid fa-chevron-down rotate-chevron open text-xs"></i>
+                            </button>
+                            <div id="medianet-list" class="accordion-content open px-3 py-2 bg-[#0a1310]/70">
+                                <ul class="divide-y divide-emerald-900/60 text-xs text-emerald-100/90">
+                                    <li class="py-2 flex items-center justify-between"><span>BANCO BOLIVARIANO</span> <i class="fa-solid fa-star text-amber-400 text-[10px]"></i></li>
+                                    <li class="py-2 flex items-center justify-between"><span>BANCO PRODUBANCO</span> <i class="fa-solid fa-star text-amber-400 text-[10px]"></i></li>
+                                    <li class="py-2 flex items-center justify-between"><span>BANCO INTERNACIONAL</span> <i class="fa-solid fa-star text-amber-400 text-[10px]"></i></li>
+                                    <li class="py-2 flex items-center justify-between"><span>BANCO AMAZONAS</span> <i class="fa-solid fa-star text-amber-400 text-[10px]"></i></li>
+                                    <li class="py-2 flex items-center justify-between"><span>BANCO SOLIDARIO - ALIA</span> <i class="fa-solid fa-star text-amber-400 text-[10px]"></i></li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
+                <p class="text-[11px] text-emerald-300/60 mt-4 text-center">Consulte la red según la tarjeta del cliente</p>
             </div>
-            <p class="text-[11px] text-zinc-500 mt-4 text-center">Consulte la red según la tarjeta del cliente</p>
         </section>
 
     </main>
 
     <!-- Notificación flotante de copiado -->
-    <div id="toast" class="fixed bottom-6 right-6 bg-teal-500 text-zinc-950 px-4 py-2.5 rounded-xl font-bold shadow-2xl flex items-center gap-2 text-sm z-50">
-        <i class="fa-solid fa-circle-check"></i> <span id="toastMsg">Copiado al portapapeles</span>
+    <div id="toast" class="fixed bottom-6 right-6 bg-gradient-to-r from-red-600 to-red-700 text-white border border-amber-300 px-4 py-2.5 rounded-xl font-bold shadow-2xl flex items-center gap-2 text-sm z-50">
+        <i class="fa-solid fa-bell text-amber-300"></i> <span id="toastMsg">Copiado al portapapeles</span>
     </div>
 
-    <footer class="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 border-t border-zinc-800/80 pt-4">
-        <div>
-            Vinocalcu v1.16 &copy; 2026 - Herramienta de cálculo financiero rápido.
+    <footer class="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-200/60 border-t border-amber-500/20 pt-4 relative z-10">
+        <div class="flex items-center gap-2">
+            <span>🎄 Vinocalcu v1.16 &copy; 2026 - Edición Navideña.</span>
         </div>
         <div class="flex items-center gap-2">
             <span>Enlace externo:</span>
-            <a href="https://khrisparrales.github.io/noviclaro/" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300 font-semibold underline underline-offset-2 flex items-center gap-1">
+            <a href="https://khrisparrales.github.io/noviclaro/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 font-semibold underline underline-offset-2 flex items-center gap-1">
                 Portal NoviClaro <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
         </div>
     </footer>
 
     <script>
+        /**
+         * Genera las luces navideñas superiores dinámicamente
+         */
+        function initChristmasLights() {
+            const container = document.getElementById('lightsContainer');
+            if (!container) return;
+            const colors = ['light-red', 'light-gold', 'light-green', 'light-blue'];
+            const count = Math.floor(window.innerWidth / 45);
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = `light-bulb ${colors[i % colors.length]}`;
+                container.appendChild(bulb);
+            }
+        }
+
+        /**
+         * Animación sutil de copos de nieve
+         */
+        let snowEnabled = true;
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let snowflakes = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            snowflakes = [];
+            const count = Math.min(70, Math.floor(window.innerWidth / 20));
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2.5 + 1,
+                    speedY: Math.random() * 0.8 + 0.3,
+                    speedX: Math.random() * 0.4 - 0.2,
+                    opacity: Math.random() * 0.5 + 0.2
+                });
+            }
+        }
+
+        function animateSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (snowEnabled) {
+                snowflakes.forEach(flake => {
+                    ctx.beginPath();
+                    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                    ctx.fill();
+
+                    flake.y += flake.speedY;
+                    flake.x += flake.speedX;
+
+                    if (flake.y > canvas.height) {
+                        flake.y = -5;
+                        flake.x = Math.random() * canvas.width;
+                    }
+                    if (flake.x > canvas.width) flake.x = 0;
+                    if (flake.x < 0) flake.x = canvas.width;
+                });
+            }
+            requestAnimationFrame(animateSnow);
+        }
+
+        function toggleSnow() {
+            snowEnabled = !snowEnabled;
+            const btnText = document.getElementById('snowBtnText');
+            btnText.innerText = snowEnabled ? 'Nieve: ON' : 'Nieve: OFF';
+            if (!snowEnabled) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initChristmasLights();
+        });
+
+        resizeCanvas();
+        createSnowflakes();
+        animateSnow();
+        initChristmasLights();
+
         /**
          * Formatea números a representación de moneda ($0.00)
          */
@@ -477,197 +703,231 @@
         }
 
         /**
+         * Restablece todos los valores en pantalla a $0.00
+         */
+        function resetResults() {
+            const zeroIds = [
+                "baseiva", "debitoSinIva", "resultadosumatotal",
+                "corrienteSinIva", "resultadosumaporcentaje",
+                "c12SinIva", "resultado12c",
+                "c9SinIva", "resultado9c",
+                "c6SinIva", "resultado6c",
+                "c3SinIva", "resultado3c",
+                "credinoviBaseVal",
+                "cn6Total", "cn6SinIva",
+                "cn12Total", "cn12SinIva",
+                "cn18Total", "cn18SinIva",
+                "cn24Total", "cn24SinIva"
+            ];
+
+            zeroIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = "$0.00";
+            });
+
+            ["cuota12c", "cuota9c", "cuota6c", "cuota3c"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = "$0.00 / mes";
+            });
+
+            ["cn6Cuota", "cn12Cuota", "cn18Cuota", "cn24Cuota"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = "$0.00 /m";
+            });
+        }
+
+        /**
          * Función principal de cálculos
          */
         function myFunction() {
-            // Obtenemos el valor base del input
-            let inputElement = document.getElementById("base");
-            let rawValue = inputElement.value;
+            try {
+                let inputElement = document.getElementById("base");
+                let rawValue = inputElement.value.replace(",", ".");
+                let valorBase = parseFloat(rawValue);
 
-            // Reemplazar coma por punto para admitir ambos formatos
-            rawValue = rawValue.replace(",", ".");
-            let valorBase = parseFloat(rawValue);
+                let ivaSelect = document.getElementById("ivaRate");
+                let valoriva = parseFloat(ivaSelect.value) || 1.15;
 
-            // Tasa de IVA seleccionada (defecto: 1.15)
-            let ivaSelect = document.getElementById("ivaRate");
-            let valoriva = parseFloat(ivaSelect.value) || 1.15;
+                if (isNaN(valorBase) || valorBase <= 0) {
+                    resetResults();
+                    return;
+                }
 
-            // Validación si no es un número válido o está vacío
-            if (isNaN(valorBase) || valorBase <= 0) {
-                resetResults();
-                return;
+                // --- 1. CÁLCULOS ESTÁNDAR ---
+                let valorsuma = valorBase;
+
+                // Débito (+4%) y Corriente (+6%)
+                let valordebito = valorsuma + Math.floor(valorsuma * 4) / 100;
+                let valorporcentaje = valorsuma + Math.floor(valorsuma * 6) / 100;
+
+                // Cuotas Fijas Estándar (+18%, +15%, +12%, +9%)
+                let valor12c = valorsuma + Math.floor(valorsuma * 18) / 100;
+                let valor9c = valorsuma + Math.floor(valorsuma * 15) / 100;
+                let valor6c = valorsuma + Math.floor(valorsuma * 12) / 100;
+                let valor3c = valorsuma + Math.floor(valorsuma * 9) / 100;
+
+                // --- MOSTRAR RESULTADOS ESTÁNDAR ---
+                document.getElementById("baseiva").innerText = formatMoney(valorBase / valoriva);
+
+                // Débito y Corriente
+                document.getElementById("debitoSinIva").innerText = formatMoney(valordebito / valoriva);
+                document.getElementById("resultadosumatotal").innerText = formatMoney(valordebito);
+
+                document.getElementById("corrienteSinIva").innerText = formatMoney(valorporcentaje / valoriva);
+                document.getElementById("resultadosumaporcentaje").innerText = formatMoney(valorporcentaje);
+
+                // Cuotas Fijas
+                document.getElementById("c12SinIva").innerText = formatMoney(valor12c / valoriva);
+                document.getElementById("resultado12c").innerText = formatMoney(valor12c);
+                document.getElementById("cuota12c").innerText = `${formatMoney(valor12c / 12)} / mes`;
+
+                document.getElementById("c9SinIva").innerText = formatMoney(valor9c / valoriva);
+                document.getElementById("resultado9c").innerText = formatMoney(valor9c);
+                document.getElementById("cuota9c").innerText = `${formatMoney(valor9c / 9)} / mes`;
+
+                document.getElementById("c6SinIva").innerText = formatMoney(valor6c / valoriva);
+                document.getElementById("resultado6c").innerText = formatMoney(valor6c);
+                document.getElementById("cuota6c").innerText = `${formatMoney(valor6c / 6)} / mes`;
+
+                document.getElementById("c3SinIva").innerText = formatMoney(valor3c / valoriva);
+                document.getElementById("resultado3c").innerText = formatMoney(valor3c);
+                document.getElementById("cuota3c").innerText = `${formatMoney(valor3c / 3)} / mes`;
+
+                // --- 2. CÁLCULOS CREDINOVI (+80% Base) ---
+                let baseCredinovi = valorBase * 1.80;
+                document.getElementById("credinoviBaseVal").innerText = formatMoney(baseCredinovi);
+
+                // 6 Meses (+4.58%)
+                let cn6 = baseCredinovi * 1.0458;
+                document.getElementById("cn6Total").innerText = formatMoney(cn6);
+                document.getElementById("cn6SinIva").innerText = formatMoney(cn6 / valoriva);
+                document.getElementById("cn6Cuota").innerText = `${formatMoney(cn6 / 6)} /m`;
+
+                // 12 Meses (+8.60%)
+                let cn12 = baseCredinovi * 1.0860;
+                document.getElementById("cn12Total").innerText = formatMoney(cn12);
+                document.getElementById("cn12SinIva").innerText = formatMoney(cn12 / valoriva);
+                document.getElementById("cn12Cuota").innerText = `${formatMoney(cn12 / 12)} /m`;
+
+                // 18 Meses (+12.86%)
+                let cn18 = baseCredinovi * 1.1286;
+                document.getElementById("cn18Total").innerText = formatMoney(cn18);
+                document.getElementById("cn18SinIva").innerText = formatMoney(cn18 / valoriva);
+                document.getElementById("cn18Cuota").innerText = `${formatMoney(cn18 / 18)} /m`;
+
+                // 24 Meses (+17.12%)
+                let cn24 = baseCredinovi * 1.1712;
+                document.getElementById("cn24Total").innerText = formatMoney(cn24);
+                document.getElementById("cn24SinIva").innerText = formatMoney(cn24 / valoriva);
+                document.getElementById("cn24Cuota").innerText = `${formatMoney(cn24 / 24)} /m`;
+
+            } catch (error) {
+                console.error("Error en el cálculo:", error);
             }
-
-            // --- 1. CÁLCULOS ESTÁNDAR ---
-            let valorsuma = valorBase;
-
-            // Débito (+4%) y Corriente (+6%)
-            let valordebito = valorsuma + Math.floor(valorsuma * 4) / 100;
-            let valorporcentaje = valorsuma + Math.floor(valorsuma * 6) / 100;
-
-            // Cuotas Fijas Estándar (+18%, +15%, +12%, +9%)
-            let valor12c = valorsuma + Math.floor(valorsuma * 18) / 100;
-            let valor9c = valorsuma + Math.floor(valorsuma * 15) / 100;
-            let valor6c = valorsuma + Math.floor(valorsuma * 12) / 100;
-            let valor3c = valorsuma + Math.floor(valorsuma * 9) / 100;
-
-            // --- MOSTRAR RESULTADOS ESTÁNDAR ---
-            document.getElementById("baseiva").innerText = formatMoney(valorBase / valoriva);
-
-            // Débito y Corriente
-            document.getElementById("debitoSinIva").innerText = formatMoney(valordebito / valoriva);
-            document.getElementById("resultadosumatotal").innerText = formatMoney(valordebito);
-
-            document.getElementById("corrienteSinIva").innerText = formatMoney(valorporcentaje / valoriva);
-            document.getElementById("resultadosumaporcentaje").innerText = formatMoney(valorporcentaje);
-
-            // Cuotas fijas (Totales, sin IVA y cuotas)
-            document.getElementById("c12SinIva").innerText = formatMoney(valor12c / valoriva);
-            document.getElementById("resultado12c").innerText = formatMoney(valor12c);
-            document.getElementById("cuota12c").innerText = `${formatMoney(valor12c / 12)} / m`;
-
-            document.getElementById("c9SinIva").innerText = formatMoney(valor9c / valoriva);
-            document.getElementById("resultado9c").innerText = formatMoney(valor9c);
-            document.getElementById("cuota9c").innerText = `${formatMoney(valor9c / 9)} / m`;
-
-            document.getElementById("c6SinIva").innerText = formatMoney(valor6c / valoriva);
-            document.getElementById("resultado6c").innerText = formatMoney(valor6c);
-            document.getElementById("cuota6c").innerText = `${formatMoney(valor6c / 6)} / m`;
-
-            document.getElementById("c3SinIva").innerText = formatMoney(valor3c / valoriva);
-            document.getElementById("resultado3c").innerText = formatMoney(valor3c);
-            document.getElementById("cuota3c").innerText = `${formatMoney(valor3c / 3)} / m`;
-
-            // --- 2. CÁLCULOS CREDINOVI ---
-            let credinoviBase = valorBase + (valorBase * 0.80);
-            document.getElementById("credinoviBaseVal").innerText = formatMoney(credinoviBase);
-
-            // Credinovi 6 Meses (+4.58%)
-            let cn6Total = credinoviBase * (1 + 0.0458);
-            document.getElementById("cn6Total").innerText = formatMoney(cn6Total);
-            document.getElementById("cn6SinIva").innerText = formatMoney(cn6Total / valoriva);
-            document.getElementById("cn6Cuota").innerText = `${formatMoney(cn6Total / 6)} /m`;
-
-            // Credinovi 12 Meses (+8.60%)
-            let cn12Total = credinoviBase * (1 + 0.0860);
-            document.getElementById("cn12Total").innerText = formatMoney(cn12Total);
-            document.getElementById("cn12SinIva").innerText = formatMoney(cn12Total / valoriva);
-            document.getElementById("cn12Cuota").innerText = `${formatMoney(cn12Total / 12)} /m`;
-
-            // Credinovi 18 Meses (+12.86%)
-            let cn18Total = credinoviBase * (1 + 0.1286);
-            document.getElementById("cn18Total").innerText = formatMoney(cn18Total);
-            document.getElementById("cn18SinIva").innerText = formatMoney(cn18Total / valoriva);
-            document.getElementById("cn18Cuota").innerText = `${formatMoney(cn18Total / 18)} /m`;
-
-            // Credinovi 24 Meses (+17.12%)
-            let cn24Total = credinoviBase * (1 + 0.1712);
-            document.getElementById("cn24Total").innerText = formatMoney(cn24Total);
-            document.getElementById("cn24SinIva").innerText = formatMoney(cn24Total / valoriva);
-            document.getElementById("cn24Cuota").innerText = `${formatMoney(cn24Total / 24)} /m`;
         }
 
         /**
-         * Reiniciar campos cuando el valor sea 0 o inválido
-         */
-        function resetResults() {
-            document.getElementById("baseiva").innerText = "$0.00";
-
-            document.getElementById("debitoSinIva").innerText = "$0.00";
-            document.getElementById("resultadosumatotal").innerText = "$0.00";
-
-            document.getElementById("corrienteSinIva").innerText = "$0.00";
-            document.getElementById("resultadosumaporcentaje").innerText = "$0.00";
-
-            document.getElementById("c12SinIva").innerText = "$0.00";
-            document.getElementById("resultado12c").innerText = "$0.00";
-            document.getElementById("cuota12c").innerText = "$0.00 / m";
-
-            document.getElementById("c9SinIva").innerText = "$0.00";
-            document.getElementById("resultado9c").innerText = "$0.00";
-            document.getElementById("cuota9c").innerText = "$0.00 / m";
-
-            document.getElementById("c6SinIva").innerText = "$0.00";
-            document.getElementById("resultado6c").innerText = "$0.00";
-            document.getElementById("cuota6c").innerText = "$0.00 / m";
-
-            document.getElementById("c3SinIva").innerText = "$0.00";
-            document.getElementById("resultado3c").innerText = "$0.00";
-            document.getElementById("cuota3c").innerText = "$0.00 / m";
-
-            document.getElementById("credinoviBaseVal").innerText = "$0.00";
-
-            document.getElementById("cn6Total").innerText = "$0.00";
-            document.getElementById("cn6SinIva").innerText = "$0.00";
-            document.getElementById("cn6Cuota").innerText = "$0.00 /m";
-
-            document.getElementById("cn12Total").innerText = "$0.00";
-            document.getElementById("cn12SinIva").innerText = "$0.00";
-            document.getElementById("cn12Cuota").innerText = "$0.00 /m";
-
-            document.getElementById("cn18Total").innerText = "$0.00";
-            document.getElementById("cn18SinIva").innerText = "$0.00";
-            document.getElementById("cn18Cuota").innerText = "$0.00 /m";
-
-            document.getElementById("cn24Total").innerText = "$0.00";
-            document.getElementById("cn24SinIva").innerText = "$0.00";
-            document.getElementById("cn24Cuota").innerText = "$0.00 /m";
-        }
-
-        /**
-         * Botones de atajo rápido de valores
+         * Asigna valores rápidos desde los botones predefinidos
          */
         function setQuickVal(val) {
-            document.getElementById("base").value = val;
+            const input = document.getElementById("base");
+            input.value = val;
             myFunction();
         }
 
         /**
-         * Limpiar el input de búsqueda
+         * Limpia el campo de entrada y reinicia resultados
          */
         function clearInput() {
-            document.getElementById("base").value = "";
-            myFunction();
-            document.getElementById("base").focus();
+            const input = document.getElementById("base");
+            input.value = "";
+            input.focus();
+            resetResults();
         }
 
         /**
-         * Desplegar u ocultar acordeones de bancos
+         * Acordeones para Redes Bancarias
          */
         function toggleAccordion(listId, iconId) {
             const list = document.getElementById(listId);
             const icon = document.getElementById(iconId);
-            list.classList.toggle('open');
-            icon.classList.toggle('open');
+            if (list && icon) {
+                list.classList.toggle("open");
+                icon.classList.toggle("open");
+            }
         }
 
         /**
-         * Copiar texto al portapapeles con notificación
+         * Copia el valor numérico limpio al portapapeles y muestra notificación
          */
         function copyText(elementId) {
             const el = document.getElementById(elementId);
             if (!el) return;
-            const textToCopy = el.innerText || el.textContent;
 
-            // Método seguro de copiado
-            const tempInput = document.createElement("input");
-            tempInput.value = textToCopy;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand("copy");
-            document.body.removeChild(tempInput);
-
-            showToast(`Copiado: ${textToCopy}`);
+            const textToCopy = el.innerText.replace("$", "").replace(",", "").trim();
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showToast(`🎄 Copiado: $${textToCopy}`);
+            }).catch(() => {
+                showToast(`Copiado: $${textToCopy}`);
+            });
         }
 
+        /**
+         * Genera y copia una Mini Proforma formateada al portapapeles
+         */
+        function copyMiniProforma() {
+            const rawValue = document.getElementById("base").value.replace(",", ".");
+            const valorBase = parseFloat(rawValue);
+
+            if (isNaN(valorBase) || valorBase <= 0) {
+                showToast("⚠️ Ingresa un monto base válido primero");
+                document.getElementById("base").focus();
+                return;
+            }
+
+            const baseFormatted = formatMoney(valorBase);
+            const corriente = document.getElementById("resultadosumaporcentaje").innerText;
+            const total12 = document.getElementById("resultado12c").innerText;
+            const cuota12 = document.getElementById("cuota12c").innerText;
+            const total9 = document.getElementById("resultado9c").innerText;
+            const cuota9 = document.getElementById("cuota9c").innerText;
+            const total6 = document.getElementById("resultado6c").innerText;
+            const cuota6 = document.getElementById("cuota6c").innerText;
+            const total3 = document.getElementById("resultado3c").innerText;
+            const cuota3 = document.getElementById("cuota3c").innerText;
+
+            const proformaText = [
+                "🎄 *MINI PROFORMA - VINOCALCU* 🎄",
+                `• *Valor Efectivo/Transferencia:* ${baseFormatted}`,
+                `• *Corriente:* ${corriente}`,
+                "━━━━━━━━━━━━━━━━━━━━",
+                `• *12 Meses:* ${total12} (${cuota12})`,
+                `• *9 Meses:* ${total9} (${cuota9})`,
+                `• *6 Meses:* ${total6} (${cuota6})`,
+                `• *3 Meses:* ${total3} (${cuota3})`
+            ].join("\n");
+
+            navigator.clipboard.writeText(proformaText).then(() => {
+                showToast("📋 Mini Proforma copiada al portapapeles");
+            }).catch(() => {
+                showToast("📋 Mini Proforma lista");
+            });
+        }
+
+        /**
+         * Muestra la notificación flotante (Toast)
+         */
+        let toastTimeout;
         function showToast(msg) {
             const toast = document.getElementById("toast");
             const toastMsg = document.getElementById("toastMsg");
             toastMsg.innerText = msg;
             toast.classList.add("show");
-            setTimeout(() => {
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
                 toast.classList.remove("show");
-            }, 2000);
+            }, 2200);
         }
     </script>
 </body>
